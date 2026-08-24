@@ -40,3 +40,15 @@ The default local API mode is `mock`, using MSW to exercise the same typed REST 
 - Production dependency audit: `npm audit --omit=dev` reports no vulnerabilities.
 
 See `README.md` and `API_CONTRACT.md` in the project root for the frontend-to-backend integration guide and production security handoff.
+
+## Standalone review URLs
+
+Each product now has its own Netlify project, landing page, and brand-specific auth route set:
+
+| Product | Landing | Auth routes |
+| --- | --- | --- |
+| Workly | https://tharun-workly-auth.netlify.app | `/login`, `/sign-up`, `/forgot-password`, `/reset-password`, `/account` |
+| Violet | https://tharun-violet-auth.netlify.app | `/login`, `/sign-up`, `/forgot-password`, `/reset-password`, `/account` |
+| Bite | https://tharun-bite-auth.netlify.app | `/login`, `/sign-up`, `/forgot-password`, `/reset-password`, `/account` |
+
+The standalone builds remove cross-product navigation and use the matching brand's logo, colours, copy, animated auth illustration, and reset-password callback URL. All direct auth-route visits were verified after production deployment. A real backend URL remains necessary for live sign-in, sign-up, and password-reset email delivery; the production forms state that configuration requirement clearly rather than simulating real credentials.
