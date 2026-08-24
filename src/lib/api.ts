@@ -36,10 +36,21 @@ type ErrorBody = {
   fieldErrors?: FieldErrors
 }
 
-const apiBaseUrl = (import.meta.env.VITE_API_BASE_URL || '/api').replace(/\/$/, '')
+const configuredApiBaseUrl = import.meta.env.VITE_API_BASE_URL?.trim()
+const apiBaseUrl = (configuredApiBaseUrl || '/api').replace(/\/$/, '')
+const apiMode = import.meta.env.VITE_API_MODE || (import.meta.env.DEV ? 'mock' : 'remote')
 const defaultTimeout = Number(import.meta.env.VITE_REQUEST_TIMEOUT_MS || 12000)
 
 export async function request<T>(path: string, options: RequestOptions = {}): Promise<T> {
+  if (import.meta.env.PROD && apiMode === 'remote' && !configuredApiBaseUrl) {
+    throw new ApiError({
+      status: 503,
+      code: 'API_NOT_CONFIGURED',
+      message:
+        'Authentication is not configured for this deployment yet. Connect a production API in Netlify environment settings and redeploy.',
+    })
+  }
+
   const controller = new AbortController()
   let timedOut = false
   const timeoutId = window.setTimeout(() => {
