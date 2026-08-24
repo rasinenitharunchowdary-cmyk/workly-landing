@@ -1,0 +1,4 @@
+{
+  "code": "API_NOT_CONFIGURED",
+  "message": "Authentication is not configured for this deployment yet. Connect the production API in Netlify environment settings and redeploy."
+}

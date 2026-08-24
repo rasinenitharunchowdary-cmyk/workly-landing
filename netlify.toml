@@ -1,0 +1,18 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22.23.1"
+
+# Keep the API namespace out of the SPA fallback until a real backend is configured.
+[[redirects]]
+  from = "/api/*"
+  to = "/api-unavailable.json"
+  status = 404
+
+# Serve client-side routes such as /login and /account on direct visits.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
