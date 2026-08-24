@@ -1,14 +1,11 @@
 {
-  "name": "figma-landing-suite",
+  "name": "workly-landing",
   "private": true,
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "tsc -b && vite build",
-    "build:workly": "tsc -b && vite build --mode workly",
-    "build:violet": "tsc -b && vite build --mode violet",
-    "build:bite": "tsc -b && vite build --mode bite",
+    "dev": "vite --mode workly",
+    "build": "tsc -b && vite build --mode workly",
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest"

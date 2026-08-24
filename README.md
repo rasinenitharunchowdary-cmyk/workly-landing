@@ -1,18 +1,13 @@
-# Orbit landing collection
+# Workly landing page
 
-Three original, responsive implementations shaped by the supplied Landing Page Web UI Kit Figma canvas:
+An original, responsive job-finder landing page shaped by the supplied Landing Page Web UI Kit Figma canvas. This repository is the standalone Workly source used by the Workly Netlify site.
 
-- **Workly** (`/`) — Job Finder-inspired, calm mint UI
-- **Violet** (`/money`) — Digital Money-inspired fintech UI
-- **Bite** (`/food`) — Food Delivery-inspired warm coral UI
-
-The suite includes Login, Sign Up, Forgot Password, Reset Password, a protected account route, route transitions, responsive navigation, interactive page controls, keyboard-friendly forms, and reduced-motion support.
+It includes Login, Sign Up, Forgot Password, Reset Password, a protected account route, route transitions, responsive navigation, interactive page controls, keyboard-friendly forms, and reduced-motion support.
 
 ## Run locally
 
 ```bash
 npm install
-cp .env.example .env
 npm run dev
 ```
 
@@ -40,17 +35,9 @@ VITE_REQUEST_TIMEOUT_MS=12000
 
 Then redeploy. Do not put private keys in `VITE_*`; they are embedded in the browser bundle.
 
-## Three standalone landing sites
+## Standalone Workly build
 
-The repository also builds each product as an independent site with its own landing page and branded auth routes:
-
-| Build | Landing | Auth routes |
-| --- | --- | --- |
-| `npm run build:workly` | Workly Job Finder | `/login`, `/sign-up`, `/forgot-password`, `/reset-password`, `/account` |
-| `npm run build:violet` | Violet Digital Money | `/login`, `/sign-up`, `/forgot-password`, `/reset-password`, `/account` |
-| `npm run build:bite` | Bite Food Delivery | `/login`, `/sign-up`, `/forgot-password`, `/reset-password`, `/account` |
-
-Each build uses its matching tracked `.env.<brand>` file, sets `VITE_SITE_VARIANT`, removes cross-product navigation, and gives the auth copy, illustration, logo, colors, and reset callback the matching brand. In Netlify, set the same `VITE_SITE_VARIANT` build variable on each standalone project for future CI builds.
+This repository is pinned to the Workly build mode. `npm run dev` and `npm run build` always render the Workly Job Finder landing page at `/`, with branded `/login`, `/sign-up`, `/forgot-password`, `/reset-password`, and `/account` routes. The checked-in `netlify.toml` uses the same build command, so continuous deployment remains pinned to Workly.
 
 ## Verification
 
