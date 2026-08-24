@@ -1,8 +1,17 @@
 import { ArrowUpRight, Instagram, Linkedin, Twitter } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import { isStandaloneSite, standaloneSite } from '../lib/site'
 import { Logo } from './Logo'
 
 export function SiteFooter({ brand, theme }: { brand: string; theme: 'mint' | 'violet' | 'coral' | 'dark' }) {
+  const exploreLinks = isStandaloneSite
+    ? [{ to: '/', label: standaloneSite?.brand || brand }]
+    : [
+        { to: '/', label: 'Workly' },
+        { to: '/money', label: 'Violet' },
+        { to: '/food', label: 'Bite' },
+      ]
+
   return (
     <footer className={`site-footer site-footer--${theme}`}>
       <div className="shell site-footer__grid">
@@ -12,9 +21,7 @@ export function SiteFooter({ brand, theme }: { brand: string; theme: 'mint' | 'v
         </div>
         <div>
           <p className="footer-label">Explore</p>
-          <Link to="/">Workly</Link>
-          <Link to="/money">Violet</Link>
-          <Link to="/food">Bite</Link>
+          {exploreLinks.map((link) => <Link key={link.to} to={link.to}>{link.label}</Link>)}
         </div>
         <div>
           <p className="footer-label">Account</p>

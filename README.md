@@ -40,6 +40,18 @@ VITE_REQUEST_TIMEOUT_MS=12000
 
 Then redeploy. Do not put private keys in `VITE_*`; they are embedded in the browser bundle.
 
+## Three standalone landing sites
+
+The repository also builds each product as an independent site with its own landing page and branded auth routes:
+
+| Build | Landing | Auth routes |
+| --- | --- | --- |
+| `npm run build:workly` | Workly Job Finder | `/login`, `/sign-up`, `/forgot-password`, `/reset-password`, `/account` |
+| `npm run build:violet` | Violet Digital Money | `/login`, `/sign-up`, `/forgot-password`, `/reset-password`, `/account` |
+| `npm run build:bite` | Bite Food Delivery | `/login`, `/sign-up`, `/forgot-password`, `/reset-password`, `/account` |
+
+Each build uses its matching tracked `.env.<brand>` file, sets `VITE_SITE_VARIANT`, removes cross-product navigation, and gives the auth copy, illustration, logo, colors, and reset callback the matching brand. In Netlify, set the same `VITE_SITE_VARIANT` build variable on each standalone project for future CI builds.
+
 ## Verification
 
 ```bash
@@ -49,4 +61,4 @@ npm run test
 
 ## Production auth handoff
 
-The demo is a frontend integration simulator, not an identity provider. A production API should use HTTPS-only HttpOnly, Secure, SameSite cookies; server-side password hashing (Argon2id or bcrypt); expiring one-time reset tokens; CSRF protection; rate limiting; CORS allowlists; and generic forgot-password responses to avoid account enumeration.
+The demo is a frontend integration simulator, not an identity provider. A production API should use HTTPS-only HttpOnly, Secure, SameSite cookies; server-side password hashing (Argon2id or bcrypt); expiring one-time reset tokens; CSRF protection; rate limiting; CORS allowlists; and generic forgot-password responses to avoid account enumeration. For the three standalone domains, allowlist each exact origin and its `/reset-password` callback; never trust an arbitrary redirect URL from the browser.

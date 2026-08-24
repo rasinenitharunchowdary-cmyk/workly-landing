@@ -3,6 +3,7 @@ import { ArrowUpRight, Menu, X } from 'lucide-react'
 import { useState } from 'react'
 import { Link, NavLink } from 'react-router-dom'
 import { useAuth } from '../features/auth/AuthProvider'
+import { isStandaloneSite, standaloneSite } from '../lib/site'
 import { Logo } from './Logo'
 
 type Theme = 'mint' | 'violet' | 'coral' | 'dark'
@@ -26,6 +27,9 @@ export function SiteHeader({
 }) {
   const [open, setOpen] = useState(false)
   const { user } = useAuth()
+  const navigationLinks = isStandaloneSite
+    ? [{ to: '/', label: standaloneSite?.brand || brand }]
+    : pageLinks
 
   const closeMenu = () => setOpen(false)
   return (
@@ -33,7 +37,7 @@ export function SiteHeader({
       <div className="shell site-header__inner">
         <Logo brand={brand} tone={theme} />
         <nav className="desktop-nav" aria-label="Main navigation">
-          {pageLinks.map((link) => (
+          {navigationLinks.map((link) => (
             <NavLink key={link.to} to={link.to} end={link.to === '/'} className={({ isActive }) => (isActive ? 'active' : undefined)}>
               {link.label}
             </NavLink>
@@ -62,7 +66,7 @@ export function SiteHeader({
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.22 }}
           >
-            {pageLinks.map((link) => (
+            {navigationLinks.map((link) => (
               <NavLink key={link.to} to={link.to} end={link.to === '/'} onClick={closeMenu}>
                 {link.label}
               </NavLink>

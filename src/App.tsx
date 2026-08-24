@@ -2,6 +2,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { lazy, Suspense, useEffect, type ReactNode } from 'react'
 import { Navigate, Outlet, Route, Routes, useLocation } from 'react-router-dom'
 import { useAuth } from './features/auth/AuthProvider'
+import { standaloneSite } from './lib/site'
 
 const JobLanding = lazy(() => import('./pages/JobLanding').then(({ JobLanding }) => ({ default: JobLanding })))
 const MoneyLanding = lazy(() => import('./pages/MoneyLanding').then(({ MoneyLanding }) => ({ default: MoneyLanding })))
@@ -38,7 +39,13 @@ function ScrollToTop() {
   return null
 }
 
+function LandingPage() {
+  if (standaloneSite?.key === 'violet') return <MoneyLanding />
+  if (standaloneSite?.key === 'bite') return <FoodLanding />
+  return <JobLanding />
+}
+
 export function App() {
   const location = useLocation()
-  return <><ScrollToTop /><Suspense fallback={<RouteLoading />}><AnimatePresence mode="wait"><Routes location={location} key={location.pathname}><Route path="/" element={<PageTransition><JobLanding /></PageTransition>} /><Route path="/money" element={<PageTransition><MoneyLanding /></PageTransition>} /><Route path="/food" element={<PageTransition><FoodLanding /></PageTransition>} /><Route path="/login" element={<PageTransition><LoginPage /></PageTransition>} /><Route path="/sign-up" element={<PageTransition><SignUpPage /></PageTransition>} /><Route path="/forgot-password" element={<PageTransition><ForgotPasswordPage /></PageTransition>} /><Route path="/reset-password" element={<PageTransition><ResetPasswordPage /></PageTransition>} /><Route element={<RequireAuth />}><Route path="/account" element={<PageTransition><AccountPage /></PageTransition>} /></Route><Route path="*" element={<PageTransition><NotFoundPage /></PageTransition>} /></Routes></AnimatePresence></Suspense></>
+  return <><ScrollToTop /><Suspense fallback={<RouteLoading />}><AnimatePresence mode="wait"><Routes location={location} key={location.pathname}><Route path="/" element={<PageTransition><LandingPage /></PageTransition>} />{!standaloneSite && <><Route path="/money" element={<PageTransition><MoneyLanding /></PageTransition>} /><Route path="/food" element={<PageTransition><FoodLanding /></PageTransition>} /></>}{standaloneSite && <><Route path="/money" element={<Navigate to="/" replace />} /><Route path="/food" element={<Navigate to="/" replace />} /></>}<Route path="/login" element={<PageTransition><LoginPage /></PageTransition>} /><Route path="/sign-up" element={<PageTransition><SignUpPage /></PageTransition>} /><Route path="/forgot-password" element={<PageTransition><ForgotPasswordPage /></PageTransition>} /><Route path="/reset-password" element={<PageTransition><ResetPasswordPage /></PageTransition>} /><Route element={<RequireAuth />}><Route path="/account" element={<PageTransition><AccountPage /></PageTransition>} /></Route><Route path="*" element={<PageTransition><NotFoundPage /></PageTransition>} /></Routes></AnimatePresence></Suspense></>
 }

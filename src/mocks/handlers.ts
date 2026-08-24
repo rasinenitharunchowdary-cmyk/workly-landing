@@ -54,14 +54,16 @@ export const handlers = [
 
   http.post(`${apiBase}/auth/forgot-password`, async ({ request }) => {
     await delay(420)
-    const input = (await request.json()) as { email: string }
+    const input = (await request.json()) as { email: string; redirectUrl?: string }
     if (input.email.toLowerCase().startsWith('rate')) {
       return error(429, 'RATE_LIMITED', 'Too many reset attempts. Please wait a minute and try again.')
     }
+    const resetUrl = new URL(input.redirectUrl || '/reset-password', window.location.origin)
+    resetUrl.searchParams.set('token', 'demo-reset-token')
     return HttpResponse.json({
       message: publicForgotMessage,
       ...(import.meta.env.DEV && apiMode === 'mock'
-        ? { resetUrl: '/reset-password?token=demo-reset-token' }
+        ? { resetUrl: `${resetUrl.pathname}${resetUrl.search}` }
         : {}),
     })
   }),
